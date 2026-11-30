@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kaam Chahiye · काम चाहिए — voice line for rural job guarantee</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23c2410c%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2250%22 text-anchor=%22middle%22 fill=%22white%22%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">काम</span><div><strong>Kaam Chahiye · काम चाहिए</strong><small>Ask for guaranteed rural work by phone, in your own words</small></div></div>
+    <nav><a href="/" class="active">Worker's call</a><a href="/panchayat">Panchayat dashboard</a></nav>
+  </header>
+
+  <main class="layout">
+    <section class="phone" aria-label="Phone call simulator">
+      <div class="phone-top"><span id="callState">Ready to call</span><span id="timer"></span></div>
+      <div class="dial" id="dialPad">
+        <p class="number">1800-KAAM-DO</p>
+        <p class="hint">Works on any phone. No app, no reading, no typing.</p>
+        <button id="callBtn" class="call">📞 Call / कॉल करें</button>
+        <label class="lang">Speech language
+          <select id="lang"><option value="hi-IN" selected>हिन्दी (Hindi)</option><option value="en-IN">English (India)</option></select>
+        </label>
+      </div>
+      <div class="convo hidden" id="convo" aria-live="polite"></div>
+      <div class="controls hidden" id="controls">
+        <button id="micBtn" class="mic" aria-label="Speak">🎙️<span>बोलिए</span></button>
+        <div class="heard" id="heard"></div>
+        <form id="typeForm" class="type"><input id="typeIn" placeholder="No mic? Type what you'd say…" autocomplete="off"><button>Send</button></form>
+        <div class="row"><label><input type="checkbox" id="handsFree" checked> Hands-free (listen after each reply)</label><button id="hangBtn" class="hang">End call</button></div>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="card" id="receiptCard" hidden>
+        <h3>📩 SMS receipt</h3>
+        <pre id="receiptText"></pre>
+      </div>
+      <div class="card" id="claimCard" hidden>
+        <h3>📄 Unemployment allowance claim (sent to block office)</h3>
+        <pre id="claimText"></pre>
+      </div>
+      <div class="card">
+        <h3>Try saying</h3>
+        <p class="muted">Tap one to send it as if spoken, or say it yourself in Hindi or Hinglish.</p>
+        <p class="muted"><b>A group asks for work</b></p>
+        <div class="chips" id="chips">
+          <button>हम चार लोग रामपुर से, रमेश सुनीता कमला और बबलू, पंद्रह दिन का काम चाहिए कल से</button>
+          <button>सुरेश</button>
+          <button>दो छोटे बच्चे साथ आएँगे</button>
+          <button>हाँ</button>
+        </div>
+        <p class="muted"><b>Checking an old request (overdue)</b></p>
+        <div class="chips">
+          <button>मेरी अर्ज़ी का क्या हुआ, रसीद 482017</button>
+          <button>हाँ</button>
+        </div>
+        <p class="muted"><b>Rules it knows</b></p>
+        <div class="chips">
+          <button>kaam chahiye, rampur se, mera naam sunita hai, char din</button>
+          <button>15 july se</button>
+          <button>kuch nahi</button>
+          <button>nahi, din galat hai</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Why a phone call?</h3>
+        <p class="muted">Under the VB-G RAM G Act (in force since 1 July 2026), every rural household is guaranteed at least 125 days of work a year, and work within 15 days of applying, or a daily unemployment allowance. The Act says applications <b>"may be oral"</b>, but each must be registered <b>with a dated receipt</b>. In practice workers ask out loud at the panchayat, the request is often never written down, so there is no proof the 15-day clock ever started. Kaam Chahiye turns the spoken request into the dated record.</p>
+      </div>
+      <div class="card small">
+        <p class="muted" id="voiceNote">Voice: checking…</p>
+        <p class="muted">Demo data only: fictional workers in two panchayats of Gaya, Bihar (Rampur, Simri), and a fictional peak-season notification (5 Jul–18 Aug, 1–15 Nov). Kamla, Geeta, Phoolmati and Ramu have e-KYC pending. Use Chrome or Edge for the microphone.</p>
+      </div>
+    </aside>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - TZ=Asia/Kolkata
+      # Optional. The app starts and works fully without these.
+      - SARVAM_API_KEY=${SARVAM_API_KEY:-}
+      - SARVAM_TTS_MODEL=${SARVAM_TTS_MODEL:-bulbul:v3}
+      - SARVAM_TTS_SPEAKER=${SARVAM_TTS_SPEAKER:-priya}
+      - WAGE_RATE_INR=${WAGE_RATE_INR:-255}
+      - ADMIN_TOKEN=${ADMIN_TOKEN:-}
+    volumes:
+      - kaam-data:/app/data
+    restart: unless-stopped
+volumes:
+  kaam-data:

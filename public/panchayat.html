@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panchayat dashboard · Kaam Chahiye</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%23c2410c%22/%3E%3Ctext x=%2250%22 y=%2268%22 font-size=%2250%22 text-anchor=%22middle%22 fill=%22white%22%3EK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">काम</span><div><strong>Panchayat dashboard</strong><small>Every spoken work request, with its legal 15-day clock</small></div></div>
+    <nav><a href="/">Worker's call</a><a href="/panchayat" class="active">Panchayat dashboard</a></nav>
+  </header>
+  <main class="dash">
+    <div class="stats" id="stats"></div>
+    <div class="toolbar card">
+      <span><b>Today:</b> <span id="today"></span></span>
+      <label>Demo clock: jump ahead <input type="range" id="clock" min="0" max="30" value="0"> <b id="clockVal">0</b> days</label>
+      <button class="btn ghost" id="resetBtn">Reset demo data</button>
+      <span class="muted">Refreshes every 3 seconds. Make a call in another tab and watch it appear. The demo clock resets to today after 2 minutes.</span>
+    </div>
+    <div id="list"></div>
+  </main>
+  <script src="/panchayat.js"></script>
+</body>
+</html>
